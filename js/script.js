@@ -6,6 +6,15 @@ if (menuToggle && siteNav) {
         const isOpen = siteNav.classList.toggle("is-open");
         menuToggle.setAttribute("aria-expanded", String(isOpen));
         menuToggle.setAttribute("aria-label", isOpen ? "Close navigation" : "Open navigation");
+
+        document.addEventListener("keydown", (event) => {
+            if (event.key === "Escape" && siteNav.classList.contains("is-open")) {
+                siteNav.classList.remove("is-open");
+                menuToggle.setAttribute("aria-expanded", "false");
+                menuToggle.setAttribute("aria-label", "Open navigation");
+                menuToggle.focus();
+            }
+        });
     });
 
     siteNav.querySelectorAll("a").forEach((link) => {
