@@ -58,3 +58,65 @@ window.addEventListener("pageshow", (event) => {
         }
     }
 });
+// CYRAVOX AJAX contact form
+const contactForm = document.querySelector("#contactForm");
+const contactStatus = document.querySelector("#contactFormStatus");
+const contactSubmitButton = document.querySelector("#contactSubmitButton");
+
+if (contactForm && contactStatus && contactSubmitButton) {
+    contactForm.addEventListener("submit", async (event) => {
+        event.preventDefault();
+
+        if (!contactForm.reportValidity()) {
+            return;
+        }
+
+        contactStatus.textContent = "";
+        contactStatus.className = "form-status";
+        contactSubmitButton.disabled = true;
+        contactSubmitButton.textContent = "Sending...";
+        contactForm.setAttribute("aria-busy", "true");
+
+        try {
+            const response = await fetch(contactForm.action, {
+                method: "POST",
+                body: new FormData(contactForm),
+                headers: {
+                    Accept: "application/json"
+                }
+            });
+
+            let result = {};
+
+            try {
+                result = await response.json();
+            } catch {
+                result = {};
+            }
+
+            if (!response.ok) {
+                const message = Array.isArray(result.errors)
+                    ? result.errors.map((error) => error.message).join(" ")
+                    : "We couldn't send your message. Please try again.";
+
+                throw new Error(message);
+            }
+
+            contactForm.reset();
+            contactStatus.textContent =
+                "Thank you for contacting CYRAVOX! Your enquiry has been received. We'll be in touch soon.";
+            contactStatus.classList.add("is-success");
+            contactStatus.focus();
+        } catch (error) {
+            contactStatus.textContent =
+                error.message || "Something went wrong. Please try again.";
+            contactStatus.classList.add("is-error");
+            contactStatus.focus();
+        } finally {
+            contactSubmitButton.disabled = false;
+            contactSubmitButton.innerHTML =
+                'Send Message <span>&#8599;</span>';
+            contactForm.removeAttribute("aria-busy");
+        }
+    });
+}

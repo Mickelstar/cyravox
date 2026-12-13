@@ -775,3 +775,39 @@ button:focus-visible {
         grid-column: auto;
     }
 }
+
+/* Contact form submission feedback */
+.form-status {
+    width: min(100%, 760px);
+    margin: 24px auto 0;
+    padding: 0;
+    border-radius: 10px;
+    text-align: left;
+    font-size: .95rem;
+}
+
+.form-status:empty {
+    display: none;
+}
+
+.form-status.is-success,
+.form-status.is-error {
+    padding: 16px 18px;
+}
+
+.form-status.is-success {
+    border: 1px solid rgba(53, 229, 242, .45);
+    background: rgba(53, 229, 242, .08);
+    color: var(--text);
+}
+
+.form-status.is-error {
+    border: 1px solid rgba(255, 100, 100, .45);
+    background: rgba(255, 100, 100, .08);
+    color: var(--text);
+}
+
+.contact-form button:disabled {
+    opacity: .65;
+    cursor: not-allowed;
+}

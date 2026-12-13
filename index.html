@@ -118,8 +118,9 @@
             <span class="eyebrow">HAVE A PROJECT IN MIND?</span>
             <h2>Let's build what's <span>next.</span></h2>
             <p>Tell us what you're working on. Let's explore how technology can move it forward.</p>
-            <form class="contact-form" action="https://formspree.io/f/mqpbqbdp" method="POST">
-    <input type="hidden" name="_subject" value="New CYRAVOX website enquiry">
+            <div id="contactFormStatus" class="form-status" role="status" aria-live="polite" tabindex="-1"></div>
+            <form class="contact-form" id="contactForm" action="https://formspree.io/f/mqpbqbdp" method="POST">
+                <input type="hidden" name="_subject" value="New CYRAVOX website enquiry">
                 <div class="form-field">
                     <label for="contact-name">Your name</label>
                     <input id="contact-name" type="text" name="name" autocomplete="name" required>
@@ -152,7 +153,7 @@
                 </div>
 
                 <div class="form-field form-field-full">
-                    <button class="button button-primary" type="submit">Send Message <span>&#8599;</span></button>
+                    <button class="button button-primary" id="contactSubmitButton" type="submit">Send Message <span>&#8599;</span></button>
                 </div>
             </form>
         </section>
