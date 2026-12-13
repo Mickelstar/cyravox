@@ -702,3 +702,76 @@ button:focus-visible {
     outline: 3px solid var(--cyan);
     outline-offset: 5px;
 }
+
+/* Contact form */
+.contact-form {
+    width: min(100%, 760px);
+    margin: 38px auto 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    text-align: left;
+}
+
+.form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.form-field-full {
+    grid-column: 1 / -1;
+}
+
+.form-field label {
+    color: var(--text);
+    font-size: .9rem;
+    font-weight: 600;
+}
+
+.form-field input,
+.form-field select,
+.form-field textarea {
+    width: 100%;
+    padding: 14px 16px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface);
+    color: var(--text);
+    font: inherit;
+}
+
+.form-field textarea {
+    min-height: 150px;
+    resize: vertical;
+}
+
+.form-field input:focus-visible,
+.form-field select:focus-visible,
+.form-field textarea:focus-visible {
+    outline: 3px solid var(--cyan);
+    outline-offset: 3px;
+}
+
+.form-field select:invalid {
+    color: var(--muted);
+}
+
+.form-field button {
+    justify-self: center;
+    cursor: pointer;
+}
+
+.form-honeypot {
+    display: none;
+}
+
+@media (max-width: 760px) {
+    .contact-form {
+        grid-template-columns: 1fr;
+    }
+
+    .form-field-full {
+        grid-column: auto;
+    }
+}

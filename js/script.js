@@ -46,3 +46,15 @@ if (backToTop) {
         window.scrollTo({ top: 0, behavior: "smooth" });
     });
 }
+// Reset contact form when the browser restores the page.
+window.addEventListener("pageshow", (event) => {
+    const navigationEntry = performance.getEntriesByType("navigation")[0];
+
+    if (event.persisted || (navigationEntry && navigationEntry.type === "back_forward")) {
+        const contactForm = document.querySelector(".contact-form");
+
+        if (contactForm) {
+            contactForm.reset();
+        }
+    }
+});
