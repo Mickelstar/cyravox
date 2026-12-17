@@ -19,7 +19,9 @@ CYRAVOX is a digital technology brand focused on cloud engineering, DevOps, web 
 - Smooth scrolling and Back to Top functionality
 - Custom SVG favicon
 - Dynamic copyright year
-- Search and social sharing metadata
+- Foundational SEO metadata and robots.txt
+- Branded custom 404 page
+- 1200 × 630 social-sharing preview image
 - Configured HTTP security headers for Vercel
 
 ## Technology Stack
@@ -53,7 +55,7 @@ The initial responsive website is implemented, tested, documented, and pushed to
 
 Local validation includes HTML, accessibility, JavaScript, and Lighthouse testing.
 
-Production deployment, domain configuration, contact integration, and live security-header verification remain pending.
+The Formspree AJAX contact form is integrated and tested. Production deployment, domain configuration, and live security-header verification remain pending.
 
 The displayed contact email is a placeholder until the business email is configured.
 
